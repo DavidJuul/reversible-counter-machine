@@ -1,0 +1,13 @@
+// Transfers an integer n > 0 from RA to RB.
+// INPUT: RA = n, RB = 0.
+// OUTPUT: RA = 0, RB = n.
+
+// Loop from RB = 0.
+FROM RB
+
+  // Transfer in increments of 1 from RA to RB.
+  DEC RA
+  INC RB
+
+// Loop until RA = 0.
+LOOP RA

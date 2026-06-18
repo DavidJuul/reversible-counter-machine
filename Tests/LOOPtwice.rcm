@@ -1,0 +1,8 @@
+INC RB
+INC RB
+
+// Loop for 2 iterations until RB = 0.
+FROM RA
+INC RA
+DEC RB
+LOOP RB

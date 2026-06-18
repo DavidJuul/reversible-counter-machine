@@ -1,0 +1,5 @@
+// Increment RA so the FI condition is false.
+INC RA
+IF RB
+INC RB
+FI RA

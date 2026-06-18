@@ -1,0 +1,5 @@
+// Jump to FI since RA = 0.
+IF RA
+INC RB
+FI RB
+INC RA

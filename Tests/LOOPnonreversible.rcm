@@ -1,0 +1,7 @@
+INC RB
+INC RB
+
+// Fail to continue loop since RA stays 0.
+FROM RA
+DEC RB
+LOOP RB

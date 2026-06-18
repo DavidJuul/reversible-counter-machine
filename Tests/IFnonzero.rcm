@@ -1,0 +1,6 @@
+// Do not jump to FI since RA != 0.
+INC RA
+IF RA
+INC RB
+FI RB
+INC RA

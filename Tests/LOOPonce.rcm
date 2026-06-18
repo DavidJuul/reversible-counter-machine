@@ -1,0 +1,7 @@
+INC RB
+
+// "Loop" for 1 iteration until RB = 0.
+FROM RA
+INC RA
+DEC RB
+LOOP RB

@@ -1,0 +1,6 @@
+INC RB
+
+// Fail to exit the loop since RB stays nonzero.
+FROM RA
+INC RA
+LOOP RB

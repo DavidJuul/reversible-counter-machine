@@ -1,0 +1,19 @@
+// Checks the parity of an integer n.
+// INPUT: RA = n, RB = 0, RC = 0.
+// OUTPUT: RA = 0, RB = ceil(n / 2), RC = 0 if n is even and 1 otherwise.
+
+// Flip the output to get 0 for even numbers.
+INC RA
+
+// Continuously toggle RC if still possible to subtract twice from RA.
+INC RC
+FROM RB
+  DEC RA
+  DEC RC
+
+  IF RA
+    DEC RA
+    INC RB
+    INC RC
+  FI RC
+LOOP RA

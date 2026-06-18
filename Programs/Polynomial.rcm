@@ -1,0 +1,12 @@
+// Calculates the polynomial f(n) = 3n - 2 given n > 0.
+// INPUT: RA = n, RB = 0.
+// OUTPUT: RA = 0, RB = 3n - 2.
+
+FROM RB
+  DEC RA
+  INC RB
+  IF RA
+    INC RB
+    INC RB
+  FI RA
+LOOP RA

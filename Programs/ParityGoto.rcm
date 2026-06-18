@@ -1,0 +1,60 @@
+// Checks the parity of an integer n.
+// INPUT: RA = n, RB = 0.
+// OUTPUT: RA = floor(n / 2), RB = 0 if n is even and 1 otherwise.
+
+// Skip over the loop_even label initially so reaching it can be reversed.
+IF RB
+loop_even:
+GOFROM loop_even_go
+FI RB
+IF RA
+  // Continue to other branch if RA was not already zero.
+  DEC RA
+  loop_odd_go:
+  GOTO loop_odd
+FI RA
+halt_even_go:
+GOTO halt_even
+
+loop_odd:
+GOFROM loop_odd_go
+IF RA
+  // Continue to other branch, increasing RB to make its FI condition false.
+  DEC RA
+  INC RB
+  loop_even_go:
+  GOTO loop_even
+FI RA
+halt_odd_go:
+GOTO halt_odd
+
+halt_even:
+GOFROM halt_even_go
+// Set RA = RB, before not incrementing RB.
+IF RA
+transfer_ra_even:
+GOFROM transfer_ra_even_go
+FI RA
+IF RB
+  DEC RB
+  INC RA
+  transfer_ra_even_go:
+  GOTO transfer_ra_even
+FI RB
+HALT
+
+halt_odd:
+GOFROM halt_odd_go
+// Set RA = RB, before incrementing RB.
+IF RA
+transfer_ra_odd:
+GOFROM transfer_ra_odd_go
+FI RA
+IF RB
+  DEC RB
+  INC RA
+  transfer_ra_odd_go:
+  GOTO transfer_ra_odd
+FI RB
+INC RB
+HALT
